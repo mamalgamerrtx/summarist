@@ -1,8 +1,7 @@
 "use client";
 
-// TEMPORARY placeholder so the post-login redirect has somewhere to land
-// and you can test logout. Phase 4 moves this into the app layout with the
-// sidebar, and Phase 5 builds the real page.
+// TEMPORARY placeholder so the post-login redirect has somewhere to land.
+// Phase 5 replaces it with the real For You page.
 
 import LoginButton from "@/components/auth/LoginButton";
 import { logout } from "@/lib/auth";
