@@ -4,16 +4,10 @@ import { useRef, useState } from "react";
 import { BsFillPauseFill, BsFillPlayFill } from "react-icons/bs";
 import { MdForward10, MdReplay10 } from "react-icons/md";
 import BookImage from "@/components/books/BookImage";
+import { formatTime } from "@/lib/format";
 import type { Book } from "@/types/book";
 
 const SKIP_SECONDS = 10;
-
-export function formatTime(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
 
 // The fixed bar at the bottom of the player page. Render it with
 // key={book.id} so its state starts fresh for every book.

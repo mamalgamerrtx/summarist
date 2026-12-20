@@ -1698,3 +1698,23 @@ a.book-card:hover {
     font-size: 20px;
   }
 }
+
+/* DURATIONS */
+.search__book--duration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  color: #6b757b;
+}
+
+.search__book--duration svg {
+  width: 16px;
+  height: 16px;
+}
+
+.book-duration--loading {
+  opacity: 0.5;
+}

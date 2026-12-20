@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AiOutlineClose, AiOutlineMenu, AiOutlineSearch } from "react-icons/ai";
+import {
+  AiOutlineClockCircle,
+  AiOutlineClose,
+  AiOutlineMenu,
+  AiOutlineSearch,
+} from "react-icons/ai";
+import BookDuration from "@/components/books/BookDuration";
 import BookImage from "@/components/books/BookImage";
 import type { Book } from "@/types/book";
 
@@ -139,7 +145,10 @@ export default function SearchBar({ onMenuClick }: { onMenuClick: () => void }) 
                   <div>
                     <div className="search__book--title">{book.title}</div>
                     <div className="search__book--author">{book.author}</div>
-                    {/* Duration is added in Phase 8. */}
+                    <div className="search__book--duration">
+                      <AiOutlineClockCircle />
+                      <BookDuration audioLink={book.audioLink} />
+                    </div>
                   </div>
                 </Link>
               ))

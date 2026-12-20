@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BsFillPlayFill } from "react-icons/bs";
 import type { Book } from "@/types/book";
+import BookDuration from "./BookDuration";
 import BookImage from "./BookImage";
 
 export default function SelectedBook({ book }: { book: Book }) {
@@ -17,8 +18,9 @@ export default function SelectedBook({ book }: { book: Book }) {
             <div className="selected__book--icon">
               <BsFillPlayFill />
             </div>
-            {/* Real duration ("3 mins 23 secs") is filled in during Phase 8. */}
-            <div className="selected__book--duration">-- mins -- secs</div>
+            <div className="selected__book--duration">
+              <BookDuration audioLink={book.audioLink} format="words" />
+            </div>
           </div>
         </div>
       </div>

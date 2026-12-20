@@ -9,6 +9,7 @@ import {
 } from "react-icons/ai";
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import { HiOutlineLightBulb, HiOutlineMicrophone } from "react-icons/hi";
+import BookDuration from "@/components/books/BookDuration";
 import BookImage from "@/components/books/BookImage";
 import { fetchBook } from "@/lib/books";
 import {
@@ -139,8 +140,7 @@ export default function BookPage() {
                   </div>
                   <div className="inner-book__description">
                     <AiOutlineClockCircle />
-                    {/* Real duration is filled in during Phase 8. */}
-                    <span>--:--</span>
+                    <BookDuration audioLink={book.audioLink} />
                   </div>
                   <div className="inner-book__description">
                     <HiOutlineMicrophone />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AiOutlineClockCircle, AiOutlineStar } from "react-icons/ai";
 import type { Book } from "@/types/book";
+import BookDuration from "./BookDuration";
 import BookImage from "./BookImage";
 
 export default function BookCard({ book }: { book: Book }) {
@@ -15,8 +16,7 @@ export default function BookCard({ book }: { book: Book }) {
       <div className="book-card__details-wrapper">
         <div className="book-card__details">
           <AiOutlineClockCircle />
-          {/* Real duration is filled in during Phase 8. */}
-          <span>--:--</span>
+          <BookDuration audioLink={book.audioLink} />
         </div>
         <div className="book-card__details">
           <AiOutlineStar />
