@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BsStarFill } from "react-icons/bs";
+import LoginButton from "@/components/auth/LoginButton";
 
 const reviews: { name: string; body: ReactNode }[] = [
   {
@@ -68,8 +69,7 @@ export default function Reviews() {
             ))}
           </div>
           <div className="reviews__btn--wrapper">
-            {/* TODO (Phase 3): open the auth modal */}
-            <button className="btn home__cta--btn">Login</button>
+            <LoginButton className="btn home__cta--btn" />
           </div>
         </div>
       </div>

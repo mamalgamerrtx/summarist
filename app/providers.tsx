@@ -3,6 +3,7 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { Provider } from "react-redux";
+import AuthModal from "@/components/auth/AuthModal";
 import { auth } from "@/lib/firebase";
 import { makeStore } from "@/redux/store";
 import { clearUser, setUser } from "@/redux/userSlice";
@@ -24,5 +25,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     });
   }, [store]);
 
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store}>
+      {children}
+      {/* Rendered once here so any page can open it via openModal(). */}
+      <AuthModal />
+    </Provider>
+  );
 }

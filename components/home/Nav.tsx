@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LoginButton from "@/components/auth/LoginButton";
 
 export default function Nav() {
   return (
@@ -15,8 +16,7 @@ export default function Nav() {
           />
         </figure>
         <ul className="nav__list--wrapper">
-          {/* TODO (Phase 3): open the auth modal */}
-          <li className="nav__list nav__list--login">Login</li>
+          <LoginButton as="li" className="nav__list nav__list--login" />
           <li className="nav__list nav__list--mobile">About</li>
           <li className="nav__list nav__list--mobile">Contact</li>
           <li className="nav__list nav__list--mobile">Help</li>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LoginButton from "@/components/auth/LoginButton";
 
 export default function Landing() {
   return (
@@ -18,8 +19,7 @@ export default function Landing() {
                 <br className="remove--tablet" />
                 and even people who don’t like to read.
               </div>
-              {/* TODO (Phase 3): open the auth modal */}
-              <button className="btn home__cta--btn">Login</button>
+              <LoginButton className="btn home__cta--btn" />
             </div>
             <figure className="landing__image--mask">
               <Image
