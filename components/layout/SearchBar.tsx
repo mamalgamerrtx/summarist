@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineClose, AiOutlineMenu, AiOutlineSearch } from "react-icons/ai";
+import BookImage from "@/components/books/BookImage";
 import type { Book } from "@/types/book";
 
 const SEARCH_URL =
@@ -134,13 +135,7 @@ export default function SearchBar({ onMenuClick }: { onMenuClick: () => void }) 
                   key={book.id}
                   onClick={clear}
                 >
-                  {/* Plain <img>: these come from an external domain. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="search__book--image"
-                    src={book.imageLink}
-                    alt={book.title}
-                  />
+                  <BookImage src={book.imageLink} alt={book.title} size={80} />
                   <div>
                     <div className="search__book--title">{book.title}</div>
                     <div className="search__book--author">{book.author}</div>

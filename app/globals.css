@@ -980,12 +980,6 @@ a.search__book--link:hover {
   background-color: #f1f6f4;
 }
 
-.search__book--image {
-  width: 80px;
-  min-width: 80px;
-  height: 80px;
-  object-fit: contain;
-}
 
 .search__book--title {
   margin-bottom: 8px;
@@ -1042,5 +1036,243 @@ a.search__book--link:hover {
     right: 0;
     max-width: none;
     margin: 0;
+  }
+}
+
+/* BOOK IMAGE (shared) */
+.book__image--wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book__image--skeleton {
+  width: 70%;
+  height: 100%;
+}
+
+/* FOR YOU */
+.for-you__wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.for-you__title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #032b41;
+}
+
+.for-you__sub--title {
+  margin-bottom: 16px;
+  font-weight: 300;
+  color: #394547;
+}
+
+.for-you__error {
+  margin-bottom: 32px;
+  color: #394547;
+}
+
+.selected__book {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 66%;
+  margin-bottom: 24px;
+  padding: 24px;
+  background-color: #fbefd6;
+  border-radius: 4px;
+}
+
+.selected__book--skeleton {
+  width: 66%;
+  height: 188px;
+  margin-bottom: 24px;
+}
+
+.selected__book--sub-title {
+  width: 40%;
+  color: #032b41;
+}
+
+.selected__book--line {
+  width: 1px;
+  background-color: #bac8ce;
+}
+
+.selected__book--content {
+  display: flex;
+  gap: 16px;
+  width: 60%;
+}
+
+.selected__book--title {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #032b41;
+}
+
+.selected__book--author {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #394547;
+}
+
+.selected__book--duration-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selected__book--icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  color: #fff;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.selected__book--icon svg {
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+}
+
+.selected__book--duration {
+  font-size: 14px;
+  font-weight: 500;
+  color: #032b41;
+}
+
+.for-you__books {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x;
+  scrollbar-width: none;
+}
+
+.for-you__books::-webkit-scrollbar {
+  display: none;
+}
+
+/* BOOK CARD */
+.book-card {
+  position: relative;
+  /* Fixed width: without this, 8 cards squeeze to fit instead of scrolling. */
+  flex: 0 0 auto;
+  width: 196px;
+  padding: 32px 12px 12px;
+  border-radius: 4px;
+  scroll-snap-align: start;
+}
+
+a.book-card:hover {
+  background-color: #f1f6f4;
+}
+
+.book-card .book__image--wrapper {
+  margin-bottom: 8px;
+}
+
+.book__pill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #fff;
+  background-color: #032b41;
+  border-radius: 20px;
+}
+
+.book-card__title {
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #032b41;
+}
+
+.book-card__author {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  color: #6b757b;
+}
+
+.book-card__sub-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #394547;
+}
+
+.book-card__details-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.book-card__details {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 300;
+  color: #6b757b;
+}
+
+.book-card__details svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1200px) {
+  .selected__book,
+  .selected__book--skeleton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .selected__book {
+    flex-direction: column;
+  }
+
+  .selected__book--sub-title,
+  .selected__book--content {
+    width: 100%;
+  }
+
+  .selected__book--sub-title {
+    font-size: 14px;
+  }
+
+  .selected__book--line {
+    display: none;
+  }
+
+  .selected__book--skeleton {
+    height: 260px;
+  }
+}
+
+@media (max-width: 576px) {
+  .selected__book {
+    padding: 16px;
   }
 }
