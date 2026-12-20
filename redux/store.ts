@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import modalReducer from "./modalSlice";
+import playerReducer from "./playerSlice";
 import userReducer from "./userSlice";
 
 // A function, not a module-level store: each request on the server gets
@@ -8,6 +9,7 @@ export const makeStore = () =>
   configureStore({
     reducer: {
       modal: modalReducer,
+      player: playerReducer,
       user: userReducer,
     },
   });

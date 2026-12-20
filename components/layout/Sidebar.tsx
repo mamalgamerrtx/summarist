@@ -13,9 +13,11 @@ import {
 import { BsBookmark } from "react-icons/bs";
 import { FiLogIn, FiLogOut } from "react-icons/fi";
 import { RiBallPenLine } from "react-icons/ri";
+import { RxLetterCaseCapitalize } from "react-icons/rx";
 import { logout } from "@/lib/auth";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { openModal } from "@/redux/modalSlice";
+import { FONT_SIZES, setFontSize } from "@/redux/playerSlice";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -25,6 +27,10 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const dispatch = useAppDispatch();
   const uid = useAppSelector((state) => state.user.uid);
+  const fontSize = useAppSelector((state) => state.player.fontSize);
+  // The player page has a fixed audio bar at the bottom and its own
+  // font-size controls in the sidebar.
+  const onPlayer = usePathname().startsWith("/player/");
 
   const handleAuthClick = () => {
     onClose();
@@ -39,7 +45,9 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         className={`sidebar__overlay${isOpen ? "" : " sidebar__overlay--hidden"}`}
         onClick={onClose}
       />
-      <nav className={`sidebar${isOpen ? " sidebar--open" : ""}`}>
+      <nav
+        className={`sidebar${isOpen ? " sidebar--open" : ""}${onPlayer ? " sidebar--player" : ""}`}
+      >
         <div className="sidebar__logo">
           <Image src="/assets/logo.png" alt="Summarist" width={495} height={114} />
         </div>
@@ -57,6 +65,23 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             <SidebarItem icon={<AiOutlineSearch />} disabled>
               Search
             </SidebarItem>
+            {onPlayer && (
+              <div className="sidebar__font--size-wrapper">
+                {FONT_SIZES.map((size, i) => (
+                  <button
+                    key={size}
+                    type="button"
+                    className={`sidebar__font--size-icon${size === fontSize ? " sidebar__font--size-icon--active" : ""}`}
+                    onClick={() => dispatch(setFontSize(size))}
+                    aria-label={`Text size ${size}px`}
+                    aria-pressed={size === fontSize}
+                  >
+                    {/* Icons grow 20, 24, 28, 32px like the demo. */}
+                    <RxLetterCaseCapitalize style={{ width: 20 + i * 4, height: 20 + i * 4 }} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="sidebar__bottom">
             <SidebarLink href="/settings" icon={<AiOutlineSetting />} onNavigate={onClose}>

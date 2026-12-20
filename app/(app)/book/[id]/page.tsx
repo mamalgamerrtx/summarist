@@ -10,6 +10,7 @@ import {
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import { HiOutlineLightBulb, HiOutlineMicrophone } from "react-icons/hi";
 import BookImage from "@/components/books/BookImage";
+import { fetchBook } from "@/lib/books";
 import {
   addToLibrary,
   getLibraryErrorMessage,
@@ -19,8 +20,6 @@ import {
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { openModal } from "@/redux/modalSlice";
 import type { Book } from "@/types/book";
-
-const API = "https://us-central1-summaristt.cloudfunctions.net/getBook";
 
 // Results are stored together with the id they belong to. When you go
 // from one book page to another (e.g. via search), React reuses this
@@ -56,14 +55,8 @@ export default function BookPage() {
     const controller = new AbortController();
     (async () => {
       try {
-        const res = await fetch(`${API}?id=${encodeURIComponent(id)}`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) throw new Error(`getBook: ${res.status}`);
-        // An unknown id comes back as 200 with an EMPTY body (not a 404),
-        // and res.json() would throw on that, so read the text first.
-        const text = await res.text();
-        setResult({ id, book: text ? JSON.parse(text) : null, error: false });
+        const book = await fetchBook(id, controller.signal);
+        setResult({ id, book, error: false });
       } catch (err) {
         if (controller.signal.aborted) return;
         console.error(err);
