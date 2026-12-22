@@ -62,7 +62,16 @@ export function getAuthErrorMessage(error: unknown): string | null {
     case "auth/popup-closed-by-user":
     case "auth/cancelled-popup-request":
       return null;
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google popup. Allow popups and try again.";
+    // This site's domain isn't in Firebase's Authorized domains list.
+    case "auth/unauthorized-domain":
+      return "Google login isn't enabled for this website address yet.";
+    case "auth/operation-not-allowed":
+      return "This login method isn't enabled.";
     default:
+      // Log the code so unexpected errors can be tracked down.
+      console.error("Auth error:", error.code);
       return "Something went wrong. Please try again.";
   }
 }
