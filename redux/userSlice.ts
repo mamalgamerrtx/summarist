@@ -24,10 +24,11 @@ const userSlice = createSlice({
   reducers: {
     setUser: (
       state,
-      action: PayloadAction<{ uid: string; email: string | null }>,
+      action: PayloadAction<{ uid: string; email: string | null; plan: Plan }>,
     ) => {
       state.uid = action.payload.uid;
       state.email = action.payload.email;
+      state.plan = action.payload.plan;
       state.loading = false;
     },
     clearUser: (state) => {
@@ -36,7 +37,6 @@ const userSlice = createSlice({
       state.plan = "basic";
       state.loading = false;
     },
-    // Filled in Phase 9 from the Stripe subscription.
     setPlan: (state, action: PayloadAction<Plan>) => {
       state.plan = action.payload;
     },
