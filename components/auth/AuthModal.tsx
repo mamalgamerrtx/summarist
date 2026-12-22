@@ -147,7 +147,9 @@ function AuthModalContent() {
                   />
                 </figure>
                 <div>
-                  {mode === "login" ? "Login with Google" : "Sign up with Google"}
+                  {mode === "login"
+                    ? "Login with Google"
+                    : "Sign up with Google"}
                 </div>
               </button>
               <div className="auth__separator">

@@ -16,7 +16,11 @@ const SEARCH_URL =
   "https://us-central1-summaristt.cloudfunctions.net/getBooksByAuthorOrTitle";
 const DEBOUNCE_MS = 300;
 
-export default function SearchBar({ onMenuClick }: { onMenuClick: () => void }) {
+export default function SearchBar({
+  onMenuClick,
+}: {
+  onMenuClick: () => void;
+}) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Book[]>([]);
   const [loading, setLoading] = useState(false);
@@ -122,8 +126,14 @@ export default function SearchBar({ onMenuClick }: { onMenuClick: () => void }) 
                 <div className="search__book--link" key={i}>
                   <div className="skeleton" style={{ width: 80, height: 80 }} />
                   <div className="search__book--skeleton-text">
-                    <div className="skeleton" style={{ width: 160, height: 16 }} />
-                    <div className="skeleton" style={{ width: 110, height: 14 }} />
+                    <div
+                      className="skeleton"
+                      style={{ width: 160, height: 16 }}
+                    />
+                    <div
+                      className="skeleton"
+                      style={{ width: 110, height: 14 }}
+                    />
                   </div>
                 </div>
               ))

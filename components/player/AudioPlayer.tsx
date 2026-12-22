@@ -10,8 +10,15 @@ import type { Book } from "@/types/book";
 const SKIP_SECONDS = 10;
 
 // The fixed bar at the bottom of the player page. Render it with
-// key={book.id} so its state starts fresh for every book.
-export default function AudioPlayer({ book }: { book: Book }) {
+// key={book.id} so its state starts fresh for every book. onFinished runs
+// when the audio plays to the end.
+export default function AudioPlayer({
+  book,
+  onFinished,
+}: {
+  book: Book;
+  onFinished?: () => void;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -55,7 +62,10 @@ export default function AudioPlayer({ book }: { book: Book }) {
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={() => {
+          setIsPlaying(false);
+          onFinished?.();
+        }}
       />
 
       <div className="audio__track--wrapper">

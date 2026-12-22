@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import LoginPrompt from "@/components/auth/LoginPrompt";
 import AudioPlayer from "@/components/player/AudioPlayer";
 import { fetchBook } from "@/lib/books";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { openModal } from "@/redux/modalSlice";
+import { markFinished } from "@/lib/library";
+import { useAppSelector } from "@/redux/hooks";
 import type { Book } from "@/types/book";
 
 // Stored with the id it belongs to, so a different book's id shows the
@@ -20,7 +20,6 @@ interface BookResult {
 export default function PlayerPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const dispatch = useAppDispatch();
   const { uid, plan, loading: userLoading } = useAppSelector((s) => s.user);
   const fontSize = useAppSelector((s) => s.player.fontSize);
 
@@ -43,7 +42,11 @@ export default function PlayerPage() {
   // A basic-plan user who opens a premium book's player URL directly is
   // sent to the plans page, same as clicking Read/Listen on the book page.
   const needsUpgrade =
-    !!book && !!uid && !userLoading && book.subscriptionRequired && plan === "basic";
+    !!book &&
+    !!uid &&
+    !userLoading &&
+    book.subscriptionRequired &&
+    plan === "basic";
   useEffect(() => {
     if (needsUpgrade) router.replace("/choose-plan");
   }, [needsUpgrade, router]);
@@ -52,7 +55,10 @@ export default function PlayerPage() {
     return (
       <div className="summary">
         <div className="audio__book--summary" aria-hidden="true">
-          <div className="skeleton" style={{ width: "60%", height: 36, marginBottom: 32 }} />
+          <div
+            className="skeleton"
+            style={{ width: "60%", height: 36, marginBottom: 32 }}
+          />
           <div className="skeleton" style={{ width: "100%", height: 400 }} />
         </div>
       </div>
@@ -77,22 +83,22 @@ export default function PlayerPage() {
           {uid ? (
             <div className="audio__book--summary-text">{book.summary}</div>
           ) : (
-            <div className="settings__login--wrapper">
-              <Image src="/assets/login.png" alt="" width={1033} height={712} />
-              <div className="settings__login--text">
-                Log in to your account to read and listen to the book
-              </div>
-              <button
-                className="btn settings__login--btn"
-                onClick={() => dispatch(openModal())}
-              >
-                Login
-              </button>
-            </div>
+            <LoginPrompt text="Log in to your account to read and listen to the book" />
           )}
         </div>
       </div>
-      <AudioPlayer key={book.id} book={book} />
+      <AudioPlayer
+        key={book.id}
+        book={book}
+        onFinished={() => {
+          // Only logged-in users have a Finished list.
+          if (uid) {
+            markFinished(uid, book).catch((err) =>
+              console.error("Couldn't mark book as finished:", err),
+            );
+          }
+        }}
+      />
     </>
   );
 }

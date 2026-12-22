@@ -49,14 +49,27 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         className={`sidebar${isOpen ? " sidebar--open" : ""}${onPlayer ? " sidebar--player" : ""}`}
       >
         <div className="sidebar__logo">
-          <Image src="/assets/logo.png" alt="Summarist" width={495} height={114} />
+          <Image
+            src="/assets/logo.png"
+            alt="Summarist"
+            width={495}
+            height={114}
+          />
         </div>
         <div className="sidebar__wrapper">
           <div className="sidebar__top">
-            <SidebarLink href="/for-you" icon={<AiOutlineHome />} onNavigate={onClose}>
+            <SidebarLink
+              href="/for-you"
+              icon={<AiOutlineHome />}
+              onNavigate={onClose}
+            >
               For you
             </SidebarLink>
-            <SidebarLink href="/library" icon={<BsBookmark />} onNavigate={onClose}>
+            <SidebarLink
+              href="/library"
+              icon={<BsBookmark />}
+              onNavigate={onClose}
+            >
               My Library
             </SidebarLink>
             <SidebarItem icon={<RiBallPenLine />} disabled>
@@ -77,14 +90,20 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                     aria-pressed={size === fontSize}
                   >
                     {/* Icons grow 20, 24, 28, 32px like the demo. */}
-                    <RxLetterCaseCapitalize style={{ width: 20 + i * 4, height: 20 + i * 4 }} />
+                    <RxLetterCaseCapitalize
+                      style={{ width: 20 + i * 4, height: 20 + i * 4 }}
+                    />
                   </button>
                 ))}
               </div>
             )}
           </div>
           <div className="sidebar__bottom">
-            <SidebarLink href="/settings" icon={<AiOutlineSetting />} onNavigate={onClose}>
+            <SidebarLink
+              href="/settings"
+              icon={<AiOutlineSetting />}
+              onNavigate={onClose}
+            >
               Settings
             </SidebarLink>
             <SidebarItem icon={<AiOutlineQuestionCircle />} disabled>

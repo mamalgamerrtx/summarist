@@ -30,10 +30,22 @@ export default function BookCard({ book }: { book: Book }) {
 export function BookCardSkeleton() {
   return (
     <div className="book-card book-card--skeleton" aria-hidden="true">
-      <div className="skeleton" style={{ width: 172, height: 172, marginBottom: 8 }} />
-      <div className="skeleton" style={{ width: "90%", height: 18, marginBottom: 8 }} />
-      <div className="skeleton" style={{ width: "60%", height: 14, marginBottom: 8 }} />
-      <div className="skeleton" style={{ width: "80%", height: 30, marginBottom: 8 }} />
+      <div
+        className="skeleton"
+        style={{ width: 172, height: 172, marginBottom: 8 }}
+      />
+      <div
+        className="skeleton"
+        style={{ width: "90%", height: 18, marginBottom: 8 }}
+      />
+      <div
+        className="skeleton"
+        style={{ width: "60%", height: 14, marginBottom: 8 }}
+      />
+      <div
+        className="skeleton"
+        style={{ width: "80%", height: 30, marginBottom: 8 }}
+      />
       <div className="skeleton" style={{ width: "50%", height: 14 }} />
     </div>
   );

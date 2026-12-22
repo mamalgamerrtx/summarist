@@ -2008,3 +2008,62 @@ a.book-card:hover {
     font-size: 14px;
   }
 }
+
+/* LIBRARY */
+.books__empty {
+  max-width: fit-content;
+  margin: 0 auto 56px;
+  padding: 32px;
+  text-align: center;
+  background-color: #f1f6f4;
+  border-radius: 12px;
+}
+
+.books__empty--title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #042330;
+}
+
+.books__empty--text {
+  color: #394547;
+}
+
+/* SETTINGS */
+.page__title {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  text-align: left;
+  border-bottom: 1px solid #e1e7ea;
+}
+
+.setting__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e1e7ea;
+}
+
+.settings__sub--title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #032b41;
+}
+
+.settings__text {
+  color: #032b41;
+}
+
+.settings__upgrade--btn {
+  width: 180px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .page__title {
+    font-size: 24px;
+  }
+}
