@@ -1,11 +1,15 @@
-import { getApps, initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 
-// Only used to check Firebase ID tokens, which needs just the (public)
-// project ID: no service account key is required for this.
-const app =
-  getApps()[0] ??
-  initializeApp({ projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID });
+// Checks Firebase ID tokens the way Firebase documents it: an RS256 JWT
+// signed by one of Google's published keys, issued for this project.
+// Only the (public) project ID is needed, so no service account key.
+const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+
+const googleKeys = createRemoteJWKSet(
+  new URL(
+    "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+  ),
+);
 
 export class AuthError extends Error {}
 
@@ -15,10 +19,18 @@ export class AuthError extends Error {}
 export async function requireUser(request: Request) {
   const header = request.headers.get("authorization") ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!token) throw new AuthError("Not logged in");
+  if (!token || !projectId) throw new AuthError("Not logged in");
   try {
-    const decoded = await getAuth(app).verifyIdToken(token);
-    return { uid: decoded.uid, email: decoded.email ?? null };
+    const { payload } = await jwtVerify(token, googleKeys, {
+      algorithms: ["RS256"],
+      issuer: `https://securetoken.google.com/${projectId}`,
+      audience: projectId,
+    });
+    if (typeof payload.sub !== "string" || !payload.sub) {
+      throw new Error("Token has no user id");
+    }
+    const email = typeof payload.email === "string" ? payload.email : null;
+    return { uid: payload.sub, email };
   } catch {
     throw new AuthError("Invalid or expired login");
   }
