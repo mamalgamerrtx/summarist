@@ -48,14 +48,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <nav
         className={`sidebar${isOpen ? " sidebar--open" : ""}${onPlayer ? " sidebar--player" : ""}`}
       >
-        <div className="sidebar__logo">
+        <Link href="/" className="sidebar__logo" onClick={onClose}>
           <Image
             src="/assets/logo.png"
-            alt="Summarist"
+            alt="Summarist home"
             width={495}
             height={114}
           />
-        </div>
+        </Link>
         <div className="sidebar__wrapper">
           <div className="sidebar__top">
             <SidebarLink
